@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osmo-pull"
+version = "0.1.0"
+description = "Pull videos and photos from a DJI Osmo Pocket 3 to a Linux PC over Wi-Fi, no cable and no phone app"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSE"]
+dependencies = ["bleak>=0.22"]
+
+[project.optional-dependencies]
+people = ["numpy", "onnxruntime"]
+
+[project.scripts]
+osmo-pull = "osmo_pull.cli:main"
+
+[tool.setuptools]
+packages = ["osmo_pull"]
