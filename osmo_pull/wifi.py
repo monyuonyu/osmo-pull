@@ -17,6 +17,7 @@ def nmcli(*args, timeout=60):
 class Wifi:
     def __init__(self, iface=None, log=print):
         self.log = log
+        self.before = None  # 切り替える前につながっていた接続
         self.turned_on = nmcli("radio", "wifi").stdout.strip() == "disabled"
         if self.turned_on:
             nmcli("radio", "wifi", "on")
@@ -46,6 +47,9 @@ class Wifi:
         return next((n for n in names if n.startswith(prefix)), None)
 
     def join(self, ssid, password):
+        now = self.used_by()
+        if now and now != CON:
+            self.before = now
         nmcli("connection", "delete", CON)
         r = nmcli("connection", "add", "type", "wifi", "ifname", self.iface, "con-name", CON, "ssid", ssid,
                   "autoconnect", "no", "ipv4.never-default", "yes", "ipv4.ignore-auto-dns", "yes", "ipv6.method", "disabled",
@@ -63,6 +67,8 @@ class Wifi:
 
     def restore(self):
         nmcli("connection", "delete", CON)
+        if self.before:
+            nmcli("-w", "30", "connection", "up", self.before)
         if self.turned_on:
             nmcli("device", "set", self.iface, "autoconnect", "yes")
             nmcli("radio", "wifi", "off")
