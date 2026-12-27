@@ -41,6 +41,7 @@ pipx install 'osmo-pull[people] @ git+https://github.com/monyuonyu/osmo-pull'
 | 人が映っていない時間も調べる | `osmo-pull --people` |
 | 手元の動画だけ調べる | `osmo-pull --check 動画.MP4` |
 | 一度取り出したものも取り直す | `osmo-pull --again` |
+| 家の Wi-Fi につながっているパソコンで使う（終わったら元に戻します） | `osmo-pull --take-wifi` |
 
 パスワードは `~/.config/osmo-pull/config.json`（自分だけが読める）に、取り出した記録は `~/.local/state/osmo-pull/pulled.json` に置きます。
 
