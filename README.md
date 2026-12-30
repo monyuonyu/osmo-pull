@@ -1,8 +1,10 @@
+**日本語** | [English](README.en.md) | [简体中文](README.zh-CN.md)
+
 # osmo-pull
 
 DJI Osmo Pocket 3 の動画と写真を、**ケーブルもスマホのアプリも使わずに** Linux のパソコンへ取り出す道具です。
 
-*Pull videos and photos from a DJI Osmo Pocket 3 to a Linux PC over Wi-Fi — no cable, no phone app. (Messages and docs are in Japanese.)*
+Pull videos and photos from a DJI Osmo Pocket 3 to a Linux PC over Wi-Fi: no cable, no phone app. → [English](README.en.md)
 
 ```
 $ osmo-pull -o ~/Videos/osmo
@@ -16,6 +18,8 @@ $ osmo-pull -o ~/Videos/osmo
 - **ほかの通信はそのまま。** 有線でネットにつないだまま使えます。ほかの接続が Wi-Fi を使っているときは、割り込まずに待ちます。
 - **Immich にも入れられます。** `--immich`
 - **人が映っていない時間を調べられます。** `--people`（手元で調べるので、映像は外へ出ません）
+
+**→ [入れ方](#用意するもの)（Linux）**　本物の Osmo Pocket 3 で、一覧から取り出しまで確かめています。DJI とは関係のない、非公式の道具です。
 
 ## 用意するもの
 
